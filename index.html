@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Suthida sunthonrak (Demo)</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<div class="page-bg page-bg-top"></div>
+	<div class="page-bg page-bg-bottom"></div>
+
+	<main class="container">
+		<header class="header" id="top">
+			<a href="#top" class="brand">SUTHIDA<span></span></a>
+
+			<button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+
+			<nav class="nav" id="desktopNav">
+				<a href="#work">Work</a>
+				<a href="#about">About</a>
+				<a href="#contact">Contact</a>
+			</nav>
+
+			<button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">☀</button>
+
+			<nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+				<a href="#work">Work</a>
+				<a href="#about">About</a>
+				<a href="#contact">Contact</a>
+			</nav>
+		</header>
+
+		<section class="hero">
+			<h1>Hello!</h1>
+			<h1>I'm Suthida Sunthonrak.</h1>
+
+			<div class="pill-links">
+				<a href="https://github.com/Suthida">Github</a>
+				<a href="https://www.linkedin.com/in/suthidasunthonrak/">LinkedIn</a>
+				<a href="https://www.instagram.com/suthida_sunthonrak">Instagram</a>
+				<a href="mailto:suthida.sun@spugmail.net">Email</a>
+			</div>
+		</section>
+
+		<section class="section" id="work">
+			<h2>Work.</h2>
+			<div class="search-wrap">
+				<label for="projectSearch">Search project</label>
+				<input id="projectSearch" type="text" placeholder="Type a keyword, e.g. cloudflare" />
+			</div>
+			<div class="project-grid">
+				<article class="project-card" data-project="SPU - Medical Bay System" data-description="Web Application for SPU's Medical Bay">
+					<img src="img/1.webp" alt="" />
+					<h3>SPU - Medical Bay System</h3>
+					<p>Web Application for SPU's Medical Bay</p>
+					<button class="card-action" type="button" data-modal="SPU - Medical Bay System">View details</button>
+				</article>
+				<article class="project-card" data-project="Link Shortener on Cloudflare Workers" data-description="Project Host on Free-tier Cloudflare Workers; Make with YOURLS">
+					<img src="https://images.unsplash.com/photo-1487837647815-bbc1f30cd0d2?auto=format&fit=crop&w=900&q=80" alt="Project One" />
+					<h3>Link Shortener on Cloudflare Workers</h3>
+					<p>Project Host on Free-tier Cloudflare Workers</p>
+					<p>Built with YOURLS</p>
+					<button class="card-action" type="button" data-modal="Link Shortener on Cloudflare Workers">View details</button>
+				</article>
+				<article class="project-card" data-project="Decentralized Password Protected Link" data-description="Self-Hosted Project; Web Development">
+					<img src="https://images.unsplash.com/photo-1605153864431-a2795a1b2f95?auto=format&fit=crop&w=900&q=80" alt="Project Two" />
+					<h3>Decentralized Password Protected Link</h3>
+					<p>Self-Hosted Project</p>
+					<p>Web Development</p>
+					<button class="card-action" type="button" data-modal="Decentralized Password Protected Link">View details</button>
+				</article>
+			</div>
+			<p class="no-result" id="noResultMsg" hidden>No matching projects found.</p>
+		</section>
+
+		<section class="section" id="about">
+			<h2>About.</h2>
+			<p class="about-text">
+				Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard
+				dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen
+				book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.
+			</p>
+		</section>
+
+		<section class="section" id="contact">
+			<h2>Contact.</h2>
+			<h3 class="big-contact">HAVE A<br />QUESTION?</h3>
+			<form id="contactForm" class="contact-form" action="#" method="post">
+				<label for="name">Name</label>
+				<input id="name" name="name" type="text" required />
+
+				<label for="email">Email</label>
+				<input id="email" name="email" type="email" required />
+
+				<label for="message">Message</label>
+				<textarea id="message" name="message" rows="4" required></textarea>
+
+				<button type="submit" class="cta submit-btn">Send Message</button>
+			</form>
+
+		</section>
+
+		<section id="blog" class="hidden-anchor"></section>
+		<section id="resume" class="hidden-anchor"></section>
+
+		<footer>
+			Cook w/ 🩷 by <atarget="_blank" rel="noreferrer">SUTHIDA</atarget=>
+		</footer>
+	</main>
+
+	<button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+
+	<div class="modal-overlay" id="projectModal" aria-hidden="true">
+		<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+			<button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">✕</button>
+			<h3 id="modalTitle">Project Details</h3>
+			<p id="modalText">More details here.</p>
+		</div>
+	</div>
+
+	<script>
+		const body = document.body;
+		const menuBtn = document.getElementById("menuBtn");
+		const mobileNav = document.getElementById("mobileNav");
+		const themeBtn = document.getElementById("themeBtn");
+		const navLinks = document.querySelectorAll("a[href^='#']");
+		const projectSearch = document.getElementById("projectSearch");
+		const projectCards = document.querySelectorAll(".project-card");
+		const noResultMsg = document.getElementById("noResultMsg");
+		const modal = document.getElementById("projectModal");
+		const closeModalBtn = document.getElementById("closeModalBtn");
+		const modalTitle = document.getElementById("modalTitle");
+		const modalText = document.getElementById("modalText");
+		const modalButtons = document.querySelectorAll("[data-modal]");
+		const backToTop = document.getElementById("backToTop");
+		const contactForm = document.getElementById("contactForm");
+
+		function openModal(title, text) {
+			modalTitle.textContent = title;
+			modalText.textContent = text;
+			modal.classList.add("open");
+			modal.setAttribute("aria-hidden", "false");
+		}
+
+		menuBtn.addEventListener("click", () => {
+			mobileNav.classList.toggle("open");
+			menuBtn.textContent = mobileNav.classList.contains("open") ? "✕" : "☰";
+		});
+
+		navLinks.forEach((link) => {
+			link.addEventListener("click", () => {
+				mobileNav.classList.remove("open");
+				menuBtn.textContent = "☰";
+			});
+		});
+
+		const savedTheme = localStorage.getItem("theme");
+		if (savedTheme === "dark") {
+			body.classList.add("dark");
+			themeBtn.textContent = "🌙";
+		}
+
+		themeBtn.addEventListener("click", () => {
+			body.classList.toggle("dark");
+			const darkEnabled = body.classList.contains("dark");
+			themeBtn.textContent = darkEnabled ? "🌙" : "☀";
+			localStorage.setItem("theme", darkEnabled ? "dark" : "light");
+		});
+
+		projectSearch.addEventListener("input", (event) => {
+			const keyword = event.target.value.trim().toLowerCase();
+			let visibleCount = 0;
+
+			projectCards.forEach((card) => {
+				const title = card.dataset.project.toLowerCase();
+				const desc = card.dataset.description.toLowerCase();
+				const isMatch = title.includes(keyword) || desc.includes(keyword);
+				card.style.display = isMatch ? "block" : "none";
+				if (isMatch) visibleCount += 1;
+			});
+
+			noResultMsg.hidden = visibleCount !== 0;
+		});
+
+		modalButtons.forEach((btn) => {
+			btn.addEventListener("click", () => {
+				const projectName = btn.dataset.modal;
+				openModal(
+					projectName,
+					`${projectName} is part of this portfolio showcase. This popup demonstrates the required modal component.`
+				);
+			});
+		});
+
+		function closeModal() {
+			modal.classList.remove("open");
+			modal.setAttribute("aria-hidden", "true");
+		}
+
+		closeModalBtn.addEventListener("click", closeModal);
+		modal.addEventListener("click", (event) => {
+			if (event.target === modal) closeModal();
+		});
+
+		document.addEventListener("keydown", (event) => {
+			if (event.key === "Escape") closeModal();
+		});
+
+		window.addEventListener("scroll", () => {
+			backToTop.classList.toggle("show", window.scrollY > 280);
+		});
+
+		backToTop.addEventListener("click", () => {
+			window.scrollTo({ top: 0, behavior: "smooth" });
+		});
+
+		contactForm.addEventListener("submit", (event) => {
+			event.preventDefault();
+			openModal("Message Sent", "Thanks for your message! I will get back to you soon.");
+			contactForm.reset();
+		});
+
+		window.addEventListener("load", () => {
+			openModal("Demo Notice", "This website is DEMO only");
+		});
+	</script>
+</body>
+</html>
